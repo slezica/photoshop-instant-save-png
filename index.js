@@ -28,7 +28,7 @@ async function savePng() {
   const doc = app.activeDocument
   if (!doc) { return }
 
-  const folder = await getFolder() ?? await pickFolder()
+  const folder = (await getFolder()) ?? (await pickFolder())
 
   // Choose the target path:
   const now = new Date().toISOString().replace(/:/g, '-')
@@ -37,7 +37,6 @@ async function savePng() {
 
   // Create the File entry (fail if it already exists):
   const file = await folder.createFile(filename)
-
 
   // Save the document as PNG with default options:
   await core.executeAsModal(async () => {
@@ -54,7 +53,7 @@ function asCommand(f) {
       await f()
       console.log(`[${f.name}] success`)
     } catch (err) {
-      console.error(`[${f.name}] failure`, error)
+      console.error(`[${f.name}] failure`, err)
     }
   }
 }
