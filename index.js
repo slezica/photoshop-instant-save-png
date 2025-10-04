@@ -24,7 +24,7 @@ async function getFolder() {
   }
 }
 
-async function savePng() {
+async function savePng(executionContext, info) {
   const doc = app.activeDocument
   if (!doc) { return }
 
@@ -48,6 +48,8 @@ async function savePng() {
 
 function asCommand(f) {
   return async function() {
+    await action.recordAction({ name: `Instantly Save PNG: ${f.name}`, methodName: 'savePng' }, {})
+
     try {
       console.log(`[${f.name}] running`)
       await f()
@@ -65,3 +67,6 @@ entrypoints.setup({
     pickFolder: asCommand(pickFolder)
   }
 })
+
+window.savePng = savePng
+window.pickFolder = pickFolder
